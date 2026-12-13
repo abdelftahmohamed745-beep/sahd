@@ -6,7 +6,6 @@
 <title>صهد — مثلجات القاهرة</title>
 <meta name="description" content="صهد: مثلجات قاهرية ضد الحر. أربع نكهات، مفيش لطافة زيادة.">
 <meta name="theme-color" content="#12100E">
-<link rel="preload" href="fonts/WwkYxPW1E165rajQKDulKDwNcNI.ttf" as="font" type="font/ttf" crossorigin>
 
 <style>@font-face {
   font-family: 'IBM Plex Sans Arabic';
@@ -653,7 +652,7 @@ a { color: inherit; }
   .card__drip { transform: scaleY(1); }
 }
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 aria-hidden=%22true%22%3E%3Cpath fill=%22currentColor%22 fill-rule=%22evenodd%22 d=%22M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z%22/%3E%3Cpath fill=%22currentColor%22 d=%22M86 140h28v26a14 14 0 0 1-28 0Z%22/%3E%3Ccircle cx=%22100%22 cy=%22172%22 r=%2218%22 fill=%22currentColor%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20200%20200%22%20aria-hidden=%22true%22%3E%3Cpath%20fill=%22currentColor%22%20fill-rule=%22evenodd%22%20d=%22M100%2010a76%2076%200%201%200%20.2%20152A76%2076%200%200%200%20100%2010Zm46-8a32%2032%200%201%200%20.1%2064A32%2032%200%200%200%20146%202Z%22/%3E%3Cpath%20fill=%22currentColor%22%20d=%22M86%20140h28v26a14%2014%200%200%201-28%200Z%22/%3E%3Ccircle%20cx=%22100%22%20cy=%22172%22%20r=%2218%22%20fill=%22currentColor%22/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -898,6 +897,53 @@ a { color: inherit; }
   <p class="foot__note">صهد براند تدريبي — مش محل حقيقي · <a href="sheet.html">ورقة اختبار الهوية</a></p>
 </footer>
 
-<script src="app.js" defer></script>
+<script>(function () {
+  'use strict';
+
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('menu');
+
+  function setMenu(open) {
+    if (!burger || !menu) return;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'اقفل القائمة' : 'افتح القائمة');
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      setMenu(burger.getAttribute('aria-expanded') !== 'true');
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        burger.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) setMenu(false);
+    });
+  }
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && items.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
