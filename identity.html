@@ -147,12 +147,12 @@ a { color: inherit; }
 /* ---------- notice ---------- */
 .notice {
   margin: 0;
-  padding: 7px var(--pad);
-  background: var(--sun);
+  padding: 8px var(--pad);
+  background: #B03D1A;
   color: var(--cream);
   font-family: var(--head);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .02em;
   text-align: center;
 }
@@ -577,7 +577,7 @@ a { color: inherit; }
   overflow: hidden;
   padding-block: 10px;
 }
-.foot__note{font-size:13px;color:#F4EBDD;opacity:.92;margin:10px 0 0;padding-block-end:18px}
+.foot__note{font-size:13px;color:#F4EBDD;opacity:.95;margin:0}
 .foot__note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .foot__row {
   max-width: var(--maxw);
@@ -625,7 +625,7 @@ a { color: inherit; }
   .hero__tag, .hero__cta, .hero__meta { margin-inline-start: 0; }
   .hero__tag { font-size: 19px; margin-block-start: 0; }
   .hero__meta { margin-block-start: 12px; }
-  .nav { height: 62px; }
+  .nav { height: 62px; padding-inline: 34px; }
   .mark { font-size: 26px; }
   a.mark:not(.mark--icon){display:none}
   .mark--icon{display:inline-flex}
@@ -793,22 +793,28 @@ a { color: inherit; }
         <div class="box">
           <span class="label">الأيقونة وحدها</span>
           <div style="display:flex;align-items:flex-end;gap:26px">
-            <span class="ico-lg"><svg viewBox="0 0 60 74" aria-hidden="true"><circle cx="30" cy="24" r="19" fill="#12100E"/><rect x="14" y="40" width="7" height="16" rx="3.5" fill="#12100E"/><rect x="27" y="40" width="9" height="26" rx="4.5" fill="#12100E"/><rect x="40" y="40" width="6" height="12" rx="3" fill="#12100E"/></svg></span>
-            <span class="ico-md"><svg viewBox="0 0 60 74" aria-hidden="true"><circle cx="30" cy="24" r="19" fill="#12100E"/><rect x="14" y="40" width="7" height="16" rx="3.5" fill="#12100E"/><rect x="27" y="40" width="9" height="26" rx="4.5" fill="#12100E"/><rect x="40" y="40" width="6" height="12" rx="3" fill="#12100E"/></svg></span>
-            <span class="ico-sm"><svg viewBox="0 0 60 74" aria-hidden="true"><circle cx="30" cy="24" r="19" fill="#12100E"/><rect x="14" y="40" width="7" height="16" rx="3.5" fill="#12100E"/><rect x="27" y="40" width="9" height="26" rx="4.5" fill="#12100E"/><rect x="40" y="40" width="6" height="12" rx="3" fill="#12100E"/></svg></span>
+            <span class="ico-lg"><svg viewBox="0 0 200 200"><path fill="currentColor" fill-rule="evenodd" d="M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z"/><path fill="currentColor" d="M86 140h28v26a14 14 0 0 1-28 0Z"/><circle cx="100" cy="172" r="18" fill="currentColor"/></svg></span>
+            <span class="ico-md"><svg viewBox="0 0 200 200"><path fill="currentColor" fill-rule="evenodd" d="M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z"/><path fill="currentColor" d="M86 140h28v26a14 14 0 0 1-28 0Z"/><circle cx="100" cy="172" r="18" fill="currentColor"/></svg></span>
+            <span class="ico-sm"><svg viewBox="0 0 200 200"><path fill="currentColor" fill-rule="evenodd" d="M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z"/><path fill="currentColor" d="M86 140h28v26a14 14 0 0 1-28 0Z"/><circle cx="100" cy="172" r="18" fill="currentColor"/></svg></span>
           </div>
           <span class="cap">أيقونة التطبيق والختم والماركر. الشمس وقطراتها، بدون كلمة.</span>
+        </div>
+        <div class="box">
+          <span class="label">مساحة حماية الأيقونة</span>
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <svg viewBox="0 0 300 300" width="190" height="190" aria-hidden="true">
+              <rect x="6" y="6" width="288" height="288" fill="none" stroke="#C4471F" stroke-width="2.5" stroke-dasharray="9 7" opacity=".9"/>
+              <g transform="translate(80 80) scale(0.7)" style="color:#12100E"><svg viewBox="0 0 200 200"><path fill="currentColor" fill-rule="evenodd" d="M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z"/><path fill="currentColor" d="M86 140h28v26a14 14 0 0 1-28 0Z"/><circle cx="100" cy="172" r="18" fill="currentColor"/></svg></g>
+            </svg>
+            <span class="cap">مساحة الحماية = <strong>١٫٥ × قطر قرص الشمس</strong> على كل جانب، وممنوع أي عنصر يدخلها.
+              <br><span dir="ltr" style="display:inline-block;margin-top:6px">48px icon → 36.5px disc → 54.8px clear<br>32px icon → 24.3px disc → 36.5px clear<br>16px icon → 12.2px disc → 18.3px clear</span></span>
+          </div>
         </div>
         <div class="box box--sun">
           <span class="label">الحد الأدنى + الأيقونة</span>
           <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
             <span class="logo-sm">صهد</span>
-            <svg viewBox="0 0 60 74" width="46" aria-hidden="true">
-              <circle cx="30" cy="24" r="19" fill="#F4EBDD"/>
-              <rect x="14" y="40" width="7" height="16" rx="3.5" fill="#F4EBDD"/>
-              <rect x="27" y="40" width="9" height="26" rx="4.5" fill="#F4EBDD"/>
-              <rect x="40" y="40" width="6" height="12" rx="3" fill="#F4EBDD"/>
-            </svg>
+            <svg viewBox="0 0 200 200"><path fill="currentColor" fill-rule="evenodd" d="M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z"/><path fill="currentColor" d="M86 140h28v26a14 14 0 0 1-28 0Z"/><circle cx="100" cy="172" r="18" fill="currentColor"/></svg>
           </div>
           <span class="cap">أصغر مقاس للكلمة ٣٢px. تحت كده بنستخدم الشمس وحدها — الأيقونة اتجرّبت وبتتقرا في ١٦px.</span>
         </div>
@@ -882,12 +888,7 @@ a { color: inherit; }
           <span class="label">02 فاصل أقسام</span><span class="cap" style="text-align:center">شريط · ٣ فروع قصيرة</span>
         </div>
         <div class="sun-cell">
-          <svg viewBox="0 0 60 74" aria-hidden="true">
-            <circle cx="30" cy="24" r="19" fill="#C4471F"/>
-            <rect x="14" y="40" width="7" height="16" rx="3.5" fill="#C4471F"/>
-            <rect x="27" y="40" width="9" height="26" rx="4.5" fill="#C4471F"/>
-            <rect x="40" y="40" width="6" height="12" rx="3" fill="#C4471F"/>
-          </svg>
+          <svg viewBox="0 0 200 200"><path fill="currentColor" fill-rule="evenodd" d="M100 10a76 76 0 1 0 .2 152A76 76 0 0 0 100 10Zm46-8a32 32 0 1 0 .1 64A32 32 0 0 0 146 2Z"/><path fill="currentColor" d="M86 140h28v26a14 14 0 0 1-28 0Z"/><circle cx="100" cy="172" r="18" fill="currentColor"/></svg>
           <span class="label">03 شيب / أيقونة</span><span class="cap" style="text-align:center">٣ فروع · أقصى ٤٨px</span>
         </div>
         <div class="sun-cell">
