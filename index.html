@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>document.documentElement.className+=" js";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>صهد — مثلجات القاهرة</title>
@@ -594,7 +595,7 @@ a { color: inherit; }
 }
 
 /* ---------- reveal ---------- */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1);
@@ -648,7 +649,7 @@ a { color: inherit; }
     animation-iteration-count: 1 !important;
     transition-duration: .001ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal, .reveal { opacity: 1 !important; transform: none !important; }
   .card__drip { transform: scaleY(1); }
 }
 </style>
