@@ -199,6 +199,10 @@ a { color: inherit; }
 .nav__cta { padding: 12px 22px; font-size: 15px; }
 .burger {
   display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 46px;
   height: 42px;
   margin-inline-start: auto;
@@ -212,12 +216,12 @@ a { color: inherit; }
   display: block;
   width: 20px;
   height: 2px;
-  margin: 4px auto;
+  margin: 0 auto;
   background: var(--ink);
   transition: transform .2s ease, opacity .2s ease;
 }
-.burger[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
-.burger[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+.burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
 .menu {
   position: fixed;
@@ -246,6 +250,14 @@ a { color: inherit; }
   font-size: 14px;
   letter-spacing: .06em;
   color: var(--cold);
+}
+.menu__disc {
+  font-family: var(--head);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(244, 235, 221, .62);
+  border-top: 1px solid rgba(244, 235, 221, .18);
+  padding-top: 14px;
 }
 
 /* ---------- hero ---------- */
@@ -431,6 +443,7 @@ a { color: inherit; }
   font-weight: 700;
 }
 .card__copy { font-size: 15px; line-height: 1.7; opacity: .82; }
+.card__meta { font-size: 12.5px; line-height: 1.6; opacity: .68; margin: 2px 0 0; }
 .card__price {
   font-family: var(--head);
   font-weight: 700;
@@ -568,6 +581,7 @@ a { color: inherit; }
 .hours dd { margin: 0; font-family: var(--head); font-weight: 600; }
 .visit__note { font-size: 15px; color: rgba(244, 235, 221, .7); }
 .visit__map svg { width: 100%; height: auto; border: 1px solid rgba(244, 235, 221, .3); }
+.visit__maplabel { margin-top: 10px; font-family: var(--head); font-size: 12px; letter-spacing: .04em; color: rgba(244, 235, 221, .55); }
 
 /* ---------- footer ---------- */
 .foot { background: var(--ink); color: var(--cream); }
@@ -610,7 +624,7 @@ a { color: inherit; }
 
 @media (max-width: 860px) {
   .nav__nav, .nav__cta { display: none; }
-  .burger { display: block; }
+  .burger { display: flex; }
   .steps { grid-template-columns: 1fr; gap: 22px; }
   .visit { grid-template-columns: 1fr; }
   .visit__map { order: -1; }
@@ -850,7 +864,7 @@ a { color: inherit; }
         <div class="box">
           <div class="spec"><span class="spec__meta">REEM KUFI 700 · 120PX · LH 0.9</span><span class="type-a" style="font-size:clamp(60px,9vw,120px)">صهد</span></div>
           <div class="spec"><span class="spec__meta">REEM KUFI 700 · 64PX</span><span class="type-a" style="font-size:clamp(40px,6vw,64px)">برد في وش الصهد</span></div>
-          <div class="spec"><span class="spec__meta">REEM KUFI 700 · 40PX · اقتباس</span><span class="type-a" style="font-size:clamp(24px,3.4vw,40px);font-weight:400">إحنا بنبيع غياب مؤقت للشمس.</span></div>
+          <div class="spec"><span class="spec__meta">AMIRI 400 · 40PX · اقتباس</span><span style="font-family:var(--quote);font-size:clamp(24px,3.4vw,40px);line-height:1.5">إحنا بنبيع غياب مؤقت للشمس.</span></div>
           <div class="spec"><span class="spec__meta">REEM KUFI 700 · 20PX · مش للاستخدام</span><span class="type-a" style="font-size:20px;font-weight:400">إحنا بنبيع غياب مؤقت للشمس.</span></div>
         </div>
         <div class="box">
@@ -972,7 +986,7 @@ a { color: inherit; }
           <span class="annot__tag">برد في وش الصهد.</span>
         </div>
         <div class="annot__meta">
-          <span>الكلمة ٢٤vw · Ruqaa 700</span>
+          <span>الكلمة ٢٤vw · REEM KUFI 700</span>
           <span>الشمس ٧٤vw · مزحولة ٩٪</span>
           <span>تنقيط ٤ · من ٤٦ لـ٩٦px</span>
           <span>تباين كريمي/حبر ١٥:١</span>
