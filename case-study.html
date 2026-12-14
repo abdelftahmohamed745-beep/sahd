@@ -104,6 +104,13 @@ td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap;direction:l
 .dec__v{padding:16px}
 .dec__v p{margin:0;font-size:15.5px}
 .dec__v p+p{margin-top:8px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:16px;border:2px solid var(--ink)}
+.sz{border-inline-start:2px solid var(--ink);padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:96px;background:var(--cream)}
+.sz:first-child{border-inline-start:0}
+.sz__demo{display:flex;align-items:center;justify-content:center;min-height:30px;color:var(--ink)}
+.sz span{font-size:12.5px;color:var(--ink);text-align:center}
+.sz--no{background:rgba(18,16,14,.05)}
+.sizes__note{font-size:14.5px;margin-top:10px}
 
 .open{border:2px solid var(--ink);padding:clamp(18px,3vw,26px);margin-top:clamp(24px,4vw,36px)}
 .open h3{color:var(--ink)}
@@ -126,6 +133,10 @@ footer{padding-block:clamp(36px,6vw,64px)}
   .dec__k{border-inline-end:0;border-bottom:2px solid var(--ink)}
   .top__nav{font-size:13px;gap:12px}
   table{font-size:14px}
+  .sizes{grid-template-columns:1fr 1fr}
+  .sz{border-inline-start:0;border-top:2px solid var(--ink)}
+  .sz:nth-child(2n){border-inline-start:2px solid var(--ink)}
+  .sz:nth-child(-n+2){border-top:0}
 }
 </style>
 </head>
@@ -178,8 +189,8 @@ footer{padding-block:clamp(36px,6vw,64px)}
   <div class="wrap">
     <p class="sec__num">٠٢</p>
     <h2>المشكلة والجمهور</h2>
-    <p>محل مثلجات في وسط البلد بيبيع في أشد شهور الحر. والمنافسة كلها بتتكلم بنفس اللغة: ألوان فاتحة، حلويات، بهجة. النتيجة إن أي محل بيبان زي التاني.</p>
-    <p>الجمهور اللي بيمشي في وسط البلد في عز الضهر، وبيفتح الموقع من موبايله في الشارع. يعني الصفحة لازم تتقرا في شمس عالية، بيد واحدة، وعلى شاشة صغيرة.</p>
+    <p>محل مثلجات في وسط البلد بيبيع في أشد شهور الحر. الملاحظة اللي بدأنا منها، وهي فرضية مش قياس: السوق بيستخدم لغة بصرية متشابهة، ألوان فاتحة وحلويات وبهجة، فالمحلات بتبان زي بعضها. مفيش مقارنة موثقة بمنافسين في الدراسة دي.</p>
+    <p>الجمهور اللي بيمشي في وسط البلد في عز الضهر، وبيفتح الموقع من موبايله في الشارع. ده افتراض تصميمي مبني على طبيعة المكان، مش نتيجة اختبار مستخدم، والدراسة بتقول ده صريح في الآخر.</p>
     <div class="grid2">
       <div class="card">
         <h3>المطلوب</h3>
@@ -317,6 +328,13 @@ footer{padding-block:clamp(36px,6vw,64px)}
           <p><b>الدليل:</b> اختبار على 16 و20 و32 و64 و120px. تحت 32px الكلمة مش مقروءة بثقة.</p>
           <p><b>البديل المرفوض:</b> ضغط الكلمة أو تقليل المسافات لحد ما تبان، أو استخدام الكلمة في كل مكان رغم إنها بتتكسر.</p>
           <p><b>ليه القرار أحسن:</b> الكلمة من 32px وطالع، والأيقونة تحتها، والاتنين من أصل واحد لأن القرص هو نفسه في الحالتين.</p>
+          <div class="sizes">
+            <div class="sz sz--no"><div class="sz__demo" style="font-family:var(--display);font-weight:700;font-size:16px;line-height:1">صهد</div><span>16px · مرفوض</span></div>
+            <div class="sz sz--no"><div class="sz__demo" style="font-family:var(--display);font-weight:700;font-size:20px;line-height:1">صهد</div><span>20px · مرفوض</span></div>
+            <div class="sz sz--no"><div class="sz__demo" style="font-family:var(--display);font-weight:700;font-size:24px;line-height:1">صهد</div><span>24px · مرفوض</span></div>
+            <div class="sz sz--yes"><div class="sz__demo"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="14" r="8" fill="#C4471F"/><rect x="14" y="21" width="4" height="7" rx="2" fill="#C4471F"/></svg></div><span>16px · المعتمد</span></div>
+          </div>
+          <p class="sizes__note">نفس المقاس، نتيجتين. الكلمة تحت 32px بتفقد تفاصيلها، والقرص بيفضل واضح، وهو نفسه اللي تحت الكلمة في الشعار الكبير.</p>
         </div>
       </div>
       <div class="dec__row">
