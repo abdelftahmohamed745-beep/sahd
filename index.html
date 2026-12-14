@@ -922,12 +922,15 @@ a { color: inherit; }
   var burger = document.querySelector('.burger');
   var menu = document.getElementById('menu');
 
+  var menuLinks = menu ? menu.querySelectorAll('a') : [];
+
   function setMenu(open) {
     if (!burger || !menu) return;
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'اقفل القائمة' : 'افتح القائمة');
     menu.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open && menuLinks.length) menuLinks[0].focus();
   }
 
   if (burger && menu) {
@@ -938,9 +941,22 @@ a { color: inherit; }
       if (e.target.closest('a')) setMenu(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+      var isOpen = burger.getAttribute('aria-expanded') === 'true';
+      if (e.key === 'Escape' && isOpen) {
         setMenu(false);
         burger.focus();
+        return;
+      }
+      if (e.key === 'Tab' && isOpen && menuLinks.length) {
+        var first = menuLinks[0];
+        var last = menuLinks[menuLinks.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !menu.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !menu.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
     window.addEventListener('resize', function () {
