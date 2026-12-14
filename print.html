@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صهد — تطبيقات الهوية المطبوعة</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{ --pl-ink:#12100E; --pl-edge:#C9BAA0; }
+  body{ background:#E7DECD; }
+  .pl-pg{ max-width:1180px; margin-inline:auto; padding:0 20px 90px; }
+  .pl-pg__top{ padding:44px 0 26px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; border-bottom:2px solid var(--pl-ink); }
+  .pl-pg__t{ font-family:var(--display); font-weight:700; font-size:clamp(30px,5vw,54px); line-height:1; margin:0; }
+  .pl-pg__s{ font-family:var(--head); font-weight:500; font-size:13px; letter-spacing:.04em; }
+  .pl-item{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:36px; align-items:center; padding:46px 0; border-bottom:1px solid var(--pl-edge); }
+  .pl-item:last-of-type{ border-bottom:0; }
+  .pl-n{ font-family:var(--head); font-weight:600; font-size:12px; color:#6B5F4C; }
+  .pl-h{ font-family:var(--head); font-weight:700; font-size:26px; margin:2px 0 8px; color:var(--pl-ink); }
+  .pl-note{ font-size:14.5px; line-height:1.8; color:#3A332A; }
+  .pl-specs{ margin-top:14px; border-top:1px solid var(--pl-edge); }
+  .pl-specs div{ display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid #D8CCB7; font-size:12.5px; color:var(--pl-ink); }
+  .pl-specs dt{ color:#6B5F4C; font-family:var(--head); font-weight:600; }
+  .pl-specs dd{ margin:0; font-weight:600; }
+  .pl-stage{ position:relative; aspect-ratio:16/11; overflow:hidden;
+    background:linear-gradient(180deg,#F3EBDC 0%,#E9DFCC 52%,#D9CBB2 52.2%,#CDBEA2 100%);
+    box-shadow:inset 0 0 70px rgba(90,70,40,.16); }
+  .pl-stage::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.10; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .pl-stage__in{ position:absolute; inset:0; display:grid; place-items:center; }
+  .pl-cup{ position:relative; width:238px; height:342px; filter:drop-shadow(0 28px 22px rgba(70,52,28,.32)); }
+  .pl-cup__body{ position:absolute; left:0; right:0; top:12px; bottom:0; clip-path:polygon(6% 0,94% 0,85% 100%,15% 100%);
+    background:linear-gradient(90deg,#C6B69A 0%,#E1D5BE 7%,#F8F2E6 23%,#FFFDF6 41%,#F3EBDA 59%,#DCCFB5 79%,#B9A98C 100%); }
+  .pl-cup__print{ position:absolute; left:0; right:0; top:12px; bottom:0; clip-path:polygon(6% 0,94% 0,85% 100%,15% 100%); overflow:hidden; }
+  .pl-cup__sun{ position:absolute; top:30px; left:50%; transform:translateX(-50%); width:134px; height:134px; }
+  .pl-cup__sun svg{ width:100%; height:100%; }
+  .pl-cup__word{ position:absolute; top:172px; left:0; right:0; text-align:center; font-family:var(--display); font-weight:700; font-size:48px; line-height:1; color:var(--pl-ink); }
+  .pl-cup__line{ position:absolute; bottom:36px; left:0; right:0; text-align:center; font-family:var(--head); font-weight:600; font-size:9px; letter-spacing:.14em; color:#4A3F30; }
+  .pl-cup__seam{ position:absolute; top:14px; bottom:2px; right:23%; width:2px; background:linear-gradient(180deg,rgba(120,100,70,.30),rgba(120,100,70,.12)); }
+  .pl-cup__rim{ position:absolute; top:0; left:1%; right:1%; height:24px; border-radius:50%;
+    background:linear-gradient(180deg,#EDE3D0,#D2C4AA); box-shadow:0 2px 3px rgba(60,44,24,.28); }
+  .pl-cup__open{ position:absolute; top:4px; left:5%; right:5%; height:15px; border-radius:50%;
+    background:#B5A488; box-shadow:inset 0 4px 7px rgba(40,28,14,.55), inset 0 -1px 2px rgba(255,255,255,.35); }
+  .pl-cup__base{ position:absolute; bottom:-5px; left:17%; right:17%; height:12px; border-radius:50%; background:rgba(90,72,44,.20); filter:blur(3px); }
+  .pl-box{ position:relative; width:340px; height:300px; filter:drop-shadow(0 26px 20px rgba(70,52,28,.30)); }
+  .pl-box__top{ position:absolute; left:0; top:24px; width:100%; height:126px; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+    background:linear-gradient(150deg,#FCF7EC,#EFE5D2 62%,#DED1B8); }
+  .pl-box__l{ position:absolute; left:0; top:87px; width:50%; height:172px; clip-path:polygon(0 0,100% 37%,100% 100%,0 64%);
+    background:linear-gradient(95deg,#D6C8AF,#BFAF93); }
+  .pl-box__r{ position:absolute; right:0; top:87px; width:50%; height:172px; clip-path:polygon(0 37%,100% 0,100% 64%,0 100%);
+    background:linear-gradient(265deg,#F5EDDC,#E4D8C3); }
+  .pl-box__art{ position:absolute; right:0; top:87px; width:50%; height:172px; clip-path:polygon(0 37%,100% 0,100% 64%,0 100%); overflow:hidden; }
+  .pl-box__word{ position:absolute; top:44px; right:16px; font-family:var(--display); font-weight:700; font-size:40px; line-height:1; color:var(--pl-ink); }
+  .pl-box__sub{ position:absolute; bottom:12px; left:20px; right:auto; font-family:var(--head); font-weight:600; font-size:7.5px; letter-spacing:.08em; color:#4A3F30; }
+  .pl-box__sun{ position:absolute; top:44px; left:16px; width:72px; height:72px; }
+  .pl-box__sun svg{ width:100%; height:100%; }
+  .pl-box__lid{ position:absolute; left:0; top:24px; width:100%; height:126px; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); display:grid; place-items:center; }
+  .pl-box__lid span{ font-family:var(--display); font-weight:700; font-size:40px; color:var(--pl-ink); transform:translate(-26px,-10px); }
+  .pl-glass{ position:absolute; inset:0;
+    background:linear-gradient(125deg,#1D1D21 0%,#34343B 32%,#25252A 56%,#3B3B43 76%,#1A1A1E 100%); }
+  .pl-glass::before{ content:""; position:absolute; inset:0;
+    background:linear-gradient(112deg,transparent 0 16%,rgba(255,255,255,.11) 21%,transparent 29% 50%,rgba(255,255,255,.07) 56%,transparent 63% 100%); }
+  .pl-glass::after{ content:""; position:absolute; inset:0; background:radial-gradient(80% 60% at 32% 18%,rgba(255,255,255,.09),transparent 70%); }
+  .pl-stick{ position:relative; width:308px; height:308px; border-radius:50%;
+    background:radial-gradient(118% 118% at 28% 20%,#FFFDF6,#F5EDDF 58%,#E7DBC5 100%);
+    box-shadow:0 20px 34px rgba(0,0,0,.46), inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -10px 22px rgba(140,120,90,.28);
+    display:grid; place-items:center; }
+  .pl-stick__in{ display:grid; justify-items:center; gap:4px; transform:translateY(-6px); }
+  .pl-stick__sun{ width:112px; height:112px; }
+  .pl-stick__sun svg{ width:100%; height:100%; }
+  .pl-stick__word{ font-family:var(--display); font-weight:700; font-size:60px; line-height:1; color:var(--pl-ink); padding-bottom:4px; }
+  .pl-stick__tag{ font-family:var(--head); font-weight:600; font-size:10px; letter-spacing:.18em; color:#4A3F30; }
+  .pl-wrap{ position:relative; width:400px; height:292px; transform:rotate(-3.2deg);
+    background:linear-gradient(178deg,#FCF7ED,#F4EBDB 54%,#E9DEC9);
+    box-shadow:0 24px 28px rgba(70,52,28,.26); overflow:hidden; }
+  .pl-wrap__grid{ position:absolute; inset:-18px; display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:1fr; }
+  .pl-wrap__cell{ display:grid; place-items:center; }
+  .pl-wrap__cell svg{ width:44px; height:44px; }
+  
+  .pl-wrap__fold{ position:absolute; top:0; bottom:0; left:52%; width:44px; transform:translateX(-50%);
+    background:linear-gradient(90deg,rgba(110,88,56,0) 0%,rgba(110,88,56,.13) 40%,rgba(255,255,255,.55) 50%,rgba(110,88,56,.12) 60%,rgba(110,88,56,0) 100%); }
+  .pl-wrap__sheen{ position:absolute; inset:0; background:linear-gradient(104deg,rgba(255,255,255,.30),transparent 42%,rgba(110,88,56,.09) 80%,transparent); }
+  .pl-menu{ position:relative; width:268px; height:356px; transform:rotate(1.4deg);
+    background:linear-gradient(170deg,#FFFDF7,#F7EFE0 72%,#EFE5D2);
+    box-shadow:0 28px 32px rgba(70,52,28,.28), inset 0 0 0 1px rgba(255,255,255,.6); padding:24px 22px; color:var(--pl-ink); }
+  .pl-menu__h{ font-family:var(--display); font-weight:700; font-size:56px; line-height:1; margin:0; color:var(--pl-ink); }
+  .pl-menu__sub{ font-family:var(--head); font-weight:600; font-size:8px; letter-spacing:.18em; color:#6B5F4C; margin-top:5px; }
+  .pl-menu__rows{ margin:15px 0 0; padding:0; list-style:none; border-top:1.5px solid var(--pl-ink); }
+  .pl-menu__rows li{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:6.5px 0; border-bottom:1px solid rgba(18,16,14,.22); font-size:11px; color:var(--pl-ink); }
+  .pl-menu__rows b{ font-family:var(--head); font-weight:700; color:var(--pl-ink); }
+  .pl-menu__rows span{ font-family:var(--head); font-weight:600; font-size:10px; color:#4A3F30; }
+  .pl-menu__foot{ margin:12px 0 0; font-family:var(--head); font-weight:600; font-size:7.5px; line-height:1.7; color:#5A4E3E; }
+  .pl-menu__sun{ position:absolute; left:16px; bottom:16px; width:64px; height:64px; opacity:.07; }
+  @media (max-width:860px){
+    .pl-item{ grid-template-columns:1fr; gap:16px; padding:30px 0; }
+    .pl-stage{ aspect-ratio:5/4; }
+    .pl-cup{ width:140px; height:200px; }
+    .pl-cup__sun{ width:80px; height:80px; top:22px; }
+    .pl-cup__word{ font-size:22px; top:100px; }
+    .pl-cup__line{ font-size:7px; bottom:20px; }
+    .pl-cup__rim{ height:17px; } .pl-cup__open{ height:10px; }
+    .pl-box{ width:226px; height:200px; }
+    .pl-box__top,.pl-box__lid{ height:84px; top:16px; }
+    .pl-box__l,.pl-box__r,.pl-box__art{ height:114px; top:58px; }
+    .pl-box__word{ font-size:18px; top:36px; right:14px; }
+    .pl-box__sun{ width:58px; height:58px; bottom:6px; left:2px; }
+    .pl-box__sub{ font-size:6.5px; bottom:26px; right:15px; }
+    .pl-stick{ width:206px; height:206px; }
+    .pl-stick__sun{ width:72px; height:72px; }
+    .pl-stick__word{ font-size:32px; }
+    .pl-wrap{ width:280px; height:206px; }
+    .pl-wrap__cell svg{ width:36px; height:36px; }
+    .pl-wrap__cell i{ font-size:11px; }
+    .pl-menu{ width:198px; height:264px; padding:17px 15px; }
+    .pl-menu__h{ font-size:22px; }
+    .pl-menu__rows li{ font-size:9px; padding:5px 0; }
+    .pl-menu__rows span{ font-size:8px; }
+    .pl-menu__foot{ font-size:6.5px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#12100E" opacity=".22"/></pattern>
+    <pattern id="htL" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#F4EBDD" opacity=".30"/></pattern>
+  </defs>
+  <symbol id="sun" viewBox="0 0 400 400">
+    <circle cx="196" cy="192" r="164" fill="none" stroke="#12100E" stroke-opacity=".28" stroke-width="5"/>
+    <circle cx="196" cy="192" r="124" fill="#C4471F"/>
+    <circle cx="196" cy="192" r="124" fill="url(#htL)"/>
+    <circle cx="322" cy="74" r="38" fill="#C4471F"/>
+    <path d="M170 296h52v40a26 26 0 0 1-52 0Z" fill="#C4471F"/>
+    <circle cx="196" cy="348" r="25" fill="#C4471F"/>
+  </symbol>
+  <symbol id="sunInk" viewBox="0 0 400 400">
+    <circle cx="196" cy="192" r="152" fill="none" stroke="#12100E" stroke-width="9"/>
+    <circle cx="196" cy="192" r="92" fill="#12100E"/>
+    <circle cx="322" cy="74" r="26" fill="#12100E"/>
+    <path d="M176 296h40v30a20 20 0 0 1-40 0Z" fill="#12100E"/>
+    <circle cx="196" cy="336" r="19" fill="#12100E"/>
+  </symbol>
+</svg>
+<div class="pl-pg">
+  <header class="pl-pg__top">
+    <div>
+      <p class="pl-n">صهد · نظام بصري</p>
+      <h1 class="pl-pg__t">تطبيقات الهوية المطبوعة</h1>
+    </div>
+    <p class="pl-pg__s">خمسة تطبيقات · مقاسات وخامات حقيقية</p>
+  </header>
+
+  <section class="pl-item">
+    <div class="pl-stage"><div class="pl-stage__in">
+      <div class="pl-cup">
+        <div class="pl-cup__body"></div>
+        <div class="pl-cup__print">
+          <div class="pl-cup__sun"><svg><use href="#sun"/></svg></div>
+          <div class="pl-cup__word">صهد</div>
+          <div class="pl-cup__line">مِثلجات · القاهرة</div>
+        </div>
+        <div class="pl-cup__seam"></div>
+        <div class="pl-cup__rim"></div>
+        <div class="pl-cup__open"></div>
+        <div class="pl-cup__base"></div>
+      </div>
+    </div></div>
+    <div>
+      <p class="pl-n">٠١ · كوب</p>
+      <h2 class="pl-h">كوب ٣٥٤ مل</h2>
+      <p class="pl-note">على الكوب الشمس فوق والكلمة تحتها بحجم كبير، لأن الكلمة تحت ٥٦px بتتحول لخط أفقي مش مقروء. السبب إن الكوب بيتشاف من مسافة قريبة وفي إيد حد، والشكل لازم يفضل مقروء حتى لو الغطا خد الربع العلوي.</p>
+      <dl class="pl-specs">
+        <div><dt>المقاس</dt><dd>٣٥٤ مل · ١٢ أونصة</dd></div>
+        <div><dt>الخامة</dt><dd>كرتون مطلي PE</dd></div>
+        <div><dt>الطباعة</dt><dd>٤ ألوان · دوران ٣٦٠°</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pl-item">
+    <div class="pl-stage"><div class="pl-stage__in">
+      <div class="pl-box">
+        <div class="pl-box__l"></div>
+        <div class="pl-box__r"></div>
+        <div class="pl-box__art">
+          <div class="pl-box__sun"><svg><use href="#sun"/></svg></div>
+        </div>
+        <div class="pl-box__top"></div>
+        <div class="pl-box__lid"><span>صهد</span></div>
+      </div>
+    </div></div>
+    <div>
+      <p class="pl-n">٠٢ · علبة</p>
+      <h2 class="pl-h">علبة تيك أواي ١ لتر</h2>
+      <p class="pl-note">هنا التقسيم اتقلب: الغطا شايل الكلمة بحجم كبير، والوش الجانبي شايل الشمس لوحدها. السبب إن الوش الجانبي بيتشال في إيد أو كيس وبيتقري من زاوية، فمحتاج علامة بتشتغل في أي اتجاه — والكلمة محتاجة مساحة أفقية مش موجودة على الوش.</p>
+      <dl class="pl-specs">
+        <div><dt>المقاس</dt><dd>١ لتر · ١٢٠×١٢٠×٩٠ مم</dd></div>
+        <div><dt>الخامة</dt><dd>كرتون ٣٠٠ جم مطبوع</dd></div>
+        <div><dt>الإضافات</dt><dd>طبقة عزل داخلية</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pl-item">
+    <div class="pl-stage">
+      <div class="pl-glass"></div>
+      <div class="pl-stage__in">
+        <div class="pl-stick">
+          <div class="pl-stick__in">
+            <div class="pl-stick__sun"><svg><use href="#sun"/></svg></div>
+            <div class="pl-stick__word">صهد</div>
+            <div class="pl-stick__tag">مثلجات · وسط البلد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="pl-n">٠٣ · ملصق واجهة</p>
+      <h2 class="pl-h">ملصق فينيل على الواجهة</h2>
+      <p class="pl-note">على الزجاج النظام بيرجع لشكله الأساسي: الشمس فوق والكلمة تحتها، بنسبة قراءة واحدة. الملصق دائري لأن الواجهة بتتقري من بعيد ومن زاوية، والدائرة بتفضل مقروءة حتى لو الانعكاس قطع جزء منها.</p>
+      <dl class="pl-specs">
+        <div><dt>المقاس</dt><dd>٦٠٠ مم قطر</dd></div>
+        <div><dt>الخامة</dt><dd>فينيل مقصوص · لاصق خلفي</dd></div>
+        <div><dt>الاستخدام</dt><dd>داخلي على الزجاج</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pl-item">
+    <div class="pl-stage"><div class="pl-stage__in">
+      <div class="pl-wrap">
+        <div class="pl-wrap__grid"><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div><div class="pl-wrap__cell"><svg><use href="#sunInk"/></svg></div></div>
+        <div class="pl-wrap__fold"></div>
+        <div class="pl-wrap__sheen"></div>
+      </div>
+    </div></div>
+    <div>
+      <p class="pl-n">٠٤ · تغليف</p>
+      <h2 class="pl-h">ورق تغليف</h2>
+      <p class="pl-note">التغليف هو المكان الوحيد اللي النظام بيتكرر فيه. الشمس بتنزل لنسخة لون واحد وتتكرر في شبكة مائلة، والكلمة مش موجودة خالص على الورق. السبب إن الورق بيتطبق وبيتقطع، فأي جزء مقصوص لازم يفضل شكله من النظام — والشمس بتعمل ده في أي مساحة، والكلمة لأ.</p>
+      <dl class="pl-specs">
+        <div><dt>المقاس</dt><dd>٥٠٠×٧٠٠ مم</dd></div>
+        <div><dt>الخامة</dt><dd>ورق ٨٠ جم · غير مطلي</dd></div>
+        <div><dt>الطباعة</dt><dd>لون واحد</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="pl-item">
+    <div class="pl-stage"><div class="pl-stage__in">
+      <div class="pl-menu">
+        <h3 class="pl-menu__h">صهد</h3>
+        <p class="pl-menu__sub">مثلجات · قائمة الأسعار</p>
+        <ul class="pl-menu__rows">
+          <li><b>برتقال وشمس</b><span>٦٥ ج</span></li>
+          <li><b>ليمون بالنعناع</b><span>٦٠ ج</span></li>
+          <li><b>مانجو</b><span>٧٠ ج</span></li>
+          <li><b>شوكولاتة مالح</b><span>٧٥ ج</span></li>
+          <li><b>قشطة وعسل</b><span>٧٠ ج</span></li>
+          <li><b>كوب كبير</b><span>٩٠ ج</span></li>
+        </ul>
+        <p class="pl-menu__foot">العنوان والأسعار والمواعيد مش حقيقية — نموذج تدريبي لبراند افتراضي.</p>
+        <div class="pl-menu__sun"><svg><use href="#sunInk"/></svg></div>
+      </div>
+    </div></div>
+    <div>
+      <p class="pl-n">٠٥ · قائمة</p>
+      <h2 class="pl-h">قائمة أسعار A5</h2>
+      <p class="pl-note">على الورق النظام بيقلب: الشمس بتنزل علامة مائية باهتة في الركن، والكلمة بتكبر وتبقى هي العنوان، والنص بيبقى الأساس. السبب إن القائمة بتتقري على ترابيزة، فالأولوية للأسعار مش للشكل.</p>
+      <dl class="pl-specs">
+        <div><dt>المقاس</dt><dd>A5 · ١٤٨×٢١٠ مم</dd></div>
+        <div><dt>الخامة</dt><dd>ورق ٣٠٠ جم مطفي</dd></div>
+        <div><dt>الطباعة</dt><dd>لونان · وجهين</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+</body>
+</html>
